@@ -5,7 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aditya Ayyappan</title>
   <meta name="description" content="Aditya Ayyappan — physics and statistics undergraduate at Texas A&amp;M working on hadronization and Higgs boson pair searches at CMS.">
-  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://adiayy.github.io/">
+  <!-- Google Search Console verification: paste the content value from Search Console below and uncomment -->
+  <!-- <meta name="google-site-verification" content="PASTE_TOKEN_HERE"> -->
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Aditya Ayyappan">
+  <meta property="og:description" content="Physics and statistics undergraduate at Texas A&amp;M working on hadronization and Higgs boson pair searches at CMS.">
+  <meta property="og:url" content="https://adiayy.github.io/">
+  <meta name="color-scheme" content="dark light">
+  <script>
+    // Set the theme before first paint so there is no flash.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Aditya Ayyappan",
+    "url": "https://adiayy.github.io/",
+    "description": "Physics and statistics undergraduate at Texas A&M working on hadronization and Higgs boson pair searches at CMS.",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "Texas A&M University" },
+    "knowsAbout": ["Particle physics", "Hadronization", "Higgs boson", "CMS experiment", "Statistics"],
+    "sameAs": [
+      "https://github.com/adiayy",
+      "https://www.instagram.com/adityaayyappan_/"
+    ]
+  }
+  </script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230d1321'/><circle cx='16' cy='16' r='11' fill='none' stroke='%2326324a' stroke-width='2'/><path d='M16 16 Q22 9 27 6' stroke='%237cc6d9' stroke-width='2' fill='none'/><path d='M16 16 Q10 23 5 26' stroke='%23f2b544' stroke-width='2' fill='none'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,40 +48,32 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
+  <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode">
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+  </button>
+
   <header class="wrap hero">
+    <figure class="photo">
+      <!-- Add your photo as photo.jpg in the repo root (square crop works best). Until then the initials show. -->
+      <img src="photo.jpg" alt="Aditya Ayyappan" width="320" height="320" onerror="this.remove()">
+      <span class="initials" aria-hidden="true">AA</span>
+    </figure>
+
     <div class="hero-text">
       <h1>Aditya Ayyappan</h1>
-      <p class="lede">I&#8217;m a physics and statistics undergraduate at Texas&nbsp;A&amp;M working on QCD from two sides: simulating how quarks and gluons turn into hadrons, and searching for pairs of Higgs bosons with the CMS experiment at CERN. Away from physics, I play fingerstyle guitar and cricket.</p>
-      <nav aria-label="Sections">
-        <ul class="nav">
-          <li><a href="#research">Research</a></li>
-          <li><a href="#talks">Talks</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#outside">Outside physics</a></li>
-          <li><a href="#contact">Contact</a></li>
-          <!-- TODO: add cv.pdf to the repo root -->
-          <li><a href="cv.pdf">CV (PDF)</a></li>
-        </ul>
-      </nav>
+      <p class="lede">I&#8217;m a physics and statistics undergraduate at Texas&nbsp;A&amp;M, working on QCD from two sides: simulating how quarks and gluons turn into hadrons, and searching for pairs of Higgs bosons with the CMS experiment at CERN.</p>
+      <p>I grew up in Bangalore and study for a double B.S. in Physics (Honors) and Statistics with a minor in mathematics. The physics I like best sits where theory has to produce a number someone can measure, which is why I&#8217;m drawn to phenomenology. Away from physics, I play fingerstyle guitar and cricket.</p>
+      <ul class="links">
+        <li><a href="mailto:aditya7@tamu.edu">aditya7@tamu.edu</a></li>
+        <li><a href="https://github.com/adiayy">GitHub</a></li>
+        <li><a href="cv.pdf">CV (PDF)</a></li>
+        <li><a href="https://www.instagram.com/adityaayyappan_/">Instagram</a></li>
+      </ul>
     </div>
-
-    <figure class="event">
-      <canvas id="event" role="img" aria-label="A simulated particle collision drawn in the transverse plane of a detector: curved charged-particle tracks spray outward from the center into four jets, with energy deposits in the calorimeter rings."></canvas>
-      <figcaption>
-        <span>Toy collision in the transverse plane: four b-quark jets, the final state I study at CMS. Not real data.</span>
-        <button id="new-event" type="button">Generate another event</button>
-      </figcaption>
-    </figure>
   </header>
 
   <main id="main" class="wrap">
-
-    <section id="about" aria-labelledby="about-h">
-      <h2 id="about-h">About</h2>
-      <div class="prose">
-        <p>I grew up in Bangalore and now study at Texas&nbsp;A&amp;M, where I&#8217;m doing a double B.S. in Physics (Honors) and Statistics with a minor in mathematics, graduating December 2028. The physics I like best sits where theory has to produce a number someone can measure, which is why I&#8217;m drawn to phenomenology. I&#8217;ll be applying to PhD programs in fall 2028.</p>
-      </div>
-    </section>
 
     <section id="research" aria-labelledby="research-h">
       <h2 id="research-h">Research</h2>
@@ -69,6 +94,7 @@
           <p class="meta">Undergraduate research thesis with Dr. Rainer Fries, Cyclotron Institute</p>
           <p>I compare predictions of Hybrid Hadronization, a model that combines quark recombination with string fragmentation, against LHC proton&#8211;proton data at <span class="nowrap">&#8730;<span class="over">s</span> = 13&nbsp;TeV</span>, using the JETSCAPE/X-SCAPE framework. The question is how yields of strange and charm hadrons (K, &#923;, &#926;, &#937;, D, D<sub>s</sub>) grow with event multiplicity, and whether recombination or fragmentation drives that growth.</p>
           <p>Building the multiplicity-class analysis exposed a defect in how beam-remnant junctions reach the hadronization step. My fix raised baryon-number, strangeness and charge conservation from about 85% to 99%.</p>
+          <p class="code">Code: <a href="https://github.com/adiayy/omega-baryon-reconstruction">adiayy/omega-baryon-reconstruction</a>, &#937;<sup>&#8722;</sup> invariant-mass reconstruction with sideband subtraction on JETSCAPE output.</p>
         </div>
       </article>
 
@@ -80,8 +106,6 @@
           <p>Higgs pair production is the most direct probe of the Higgs self-coupling, and HH&#8202;&#8594;&#8202;bb&#772;bb&#772; has the largest branching fraction of any HH final state. I work on the Run&nbsp;2 boosted analysis, where each Higgs is reconstructed as a single large-radius jet. I lead its extension to vector-boson-fusion production and work on machine-learning methods for estimating the QCD multijet background from data.</p>
         </div>
       </article>
-
-      
 
       <article class="entry">
         <p class="when">Earlier</p>
@@ -104,73 +128,15 @@
         </div>
       </article>
 
+      <!-- TODO: fill in the date and title, then uncomment
       <article class="entry">
-        <!-- TODO: fill in the date and talk title -->
         <p class="when">[Date]</p>
         <div>
           <h3>[Talk title]</h3>
           <p class="meta">Talkitos lightning talk, Texas&nbsp;A&amp;M</p>
         </div>
       </article>
-    </section>
-
-    <section id="teaching" aria-labelledby="teaching-h">
-      <h2 id="teaching-h">Teaching and service</h2>
-
-      <article class="entry">
-        <p class="when">Nov 2026&#8211;now</p>
-        <div>
-          <h3>Instructor, PReMa</h3>
-            <p>Introducing high school students to research in mathematics in Texas&nbsp;A&amp;M&#8217;s PReMa program.<br>
-              <em>Mentors: Dr. Simone Cecchini &amp; Dr. Timo Sprekeler, Texas A&amp;M Department of Mathematics</em></p>       
-        </div>
-      </article>
-
-      <article class="entry">
-        <p class="when">Current</p>
-        <div>
-          <h3>Board Member <cite>Explorations</cite></h3>
-          <p>Texas&nbsp;A&amp;M&#8217;s undergraduate research journal.</p>
-        </div>
-      </article>
-    </section>
-
-    <section id="projects" aria-labelledby="projects-h">
-      <h2 id="projects-h">Projects</h2>
-      <ul class="projects">
-        <li>
-          <h3><a href="https://github.com/adiayy/omega-baryon-reconstruction">&#937;<sup>&#8722;</sup> reconstruction</a></h3>
-          <p>Python pipeline for particle spectra and &#937;<sup>&#8722;</sup> invariant-mass reconstruction with sideband subtraction, run on JETSCAPE output.</p>
-          <p class="repo">adiayy/omega-baryon-reconstruction</p>
-        </li>
-      </ul>
-    </section>
-
-    <section id="outside" aria-labelledby="outside-h">
-      <h2 id="outside-h">Outside physics</h2>
-      <div class="outside">
-        <div>
-          <h3>Guitar</h3>
-          <p>I play fingerstyle acoustic guitar: Blackbird, Tears in Heaven, Shape of My Heart, Here Comes the Sun. I post covers on <a href="https://www.instagram.com/adityaayyappan_/">Instagram</a>. You should totally go like and follow</p>
-        </div>
-        <div>
-          <h3>Cricket</h3>
-          <p>I played competitive league cricket growing up in India, then for a Houston team in junior Minor League Cricket.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" aria-labelledby="contact-h">
-      <h2 id="contact-h">Contact</h2>
-      <div class="prose">
-        <!-- TODO: replace with your real address -->
-        <p>Email is the best way to reach me: <a href="mailto:aditya7@tamu.edu">aditya7@tamu.edu</a></p>
-        <ul class="nav">
-          <li><a href="https://github.com/adiayy">GitHub</a></li>
-          <li><a href="https://instagram.com/adityaayyappan_">Instagram</a></li>
-          <li><a href="cv.pdf">CV (PDF)</a></li>
-        </ul>
-      </div>
+      -->
     </section>
   </main>
 
@@ -178,6 +144,22 @@
     <p>Last updated December 2026.</p>
   </footer>
 
-  <script src="event.js" defer></script>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      function sync() {
+        var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        btn.setAttribute('aria-label', 'Switch to ' + next + ' mode');
+        btn.title = 'Switch to ' + next + ' mode';
+      }
+      btn.addEventListener('click', function () {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+        sync();
+      });
+      sync();
+    })();
+  </script>
 </body>
 </html>
