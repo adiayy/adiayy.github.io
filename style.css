@@ -1,4 +1,5 @@
-:root {
+:root,
+:root[data-theme="dark"] {
   --bg: #0d1321;        /* detector hall */
   --surface: #141c2d;
   --line: #26324a;
@@ -6,10 +7,19 @@
   --muted: #949db1;
   --track: #7cc6d9;     /* charged tracks */
   --ecal: #f2b544;      /* calorimeter deposits */
-  --measure: 66ch;
   color-scheme: dark;
 }
-
+:root[data-theme="light"] {
+  --bg: #faf9f6;
+  --surface: #efede7;
+  --line: #d9d5cb;
+  --text: #1a1f2b;
+  --muted: #5b6373;
+  --track: #1d6b80;
+  --ecal: #a86a10;
+  color-scheme: light;
+}
+:root { --measure: 66ch; }
 *, *::before, *::after { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
@@ -24,10 +34,11 @@ body {
   font-size: 1.1875rem;
   line-height: 1.62;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .wrap {
-  max-width: 70rem;
+  max-width: 62rem;
   margin: 0 auto;
   padding: 0 clamp(1.25rem, 4vw, 2.5rem);
 }
@@ -42,85 +53,105 @@ a:hover { color: var(--track); }
 :focus-visible { outline: 2px solid var(--ecal); outline-offset: 3px; border-radius: 2px; }
 
 .skip { position: absolute; left: -999px; top: 0.5rem; }
-.skip:focus { left: 0.5rem; background: var(--surface); padding: 0.4rem 0.8rem; }
+.skip:focus { left: 0.5rem; background: var(--surface); padding: 0.4rem 0.8rem; z-index: 10; }
+
+/* ---------- Theme toggle ---------- */
+.theme-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 5;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.theme-toggle:hover { color: var(--track); border-color: var(--track); }
+.theme-toggle svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Show the icon of the mode you would switch to */
+:root[data-theme="dark"] .icon-moon,
+:root[data-theme="light"] .icon-sun { display: none; }
 
 /* ---------- Hero ---------- */
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 32rem);
-  gap: clamp(2rem, 5vw, 4.5rem);
-  align-items: center;
-  padding-top: clamp(3rem, 9vh, 6.5rem);
-  padding-bottom: clamp(2.5rem, 6vh, 4.5rem);
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: clamp(1.75rem, 5vw, 3.5rem);
+  align-items: start;
+  padding-top: clamp(4rem, 11vh, 7rem);
+  padding-bottom: clamp(2.5rem, 6vh, 4rem);
+}
+
+.photo {
+  position: relative;
+  margin: 0.4rem 0 0;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+.photo .initials {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 3.5rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--muted);
 }
 
 h1 {
-  font-size: clamp(2.75rem, 6.4vw, 4.75rem);
+  font-size: clamp(2.5rem, 5.5vw, 3.75rem);
   font-weight: 500;
-  line-height: 1.02;
+  line-height: 1.05;
   letter-spacing: -0.015em;
-  margin: 0 0 1.25rem;
+  margin: 0 0 1.1rem;
 }
 
-.lede {
-  font-size: 1.3rem;
-  line-height: 1.55;
-  max-width: 34em;
-  margin: 0 0 1.75rem;
-  color: var(--text);
-}
+.hero-text p { max-width: var(--measure); margin: 0 0 1rem; }
+.lede { font-size: 1.28rem; line-height: 1.55; }
 
-.nav {
+.links {
   list-style: none;
   padding: 0;
-  margin: 0;
+  margin: 1.4rem 0 0;
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem 1.4rem;
   font-size: 1.05rem;
 }
 
-.event { margin: 0; }
-.event canvas {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  cursor: pointer;
-}
-.event figcaption {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0.5rem 1rem;
-  margin-top: 0.75rem;
-  font-size: 0.95rem;
-  font-style: italic;
-  color: var(--muted);
-  line-height: 1.45;
-}
-.event figcaption span { flex: 1 1 18rem; }
-
-button {
-  font: inherit;
-  font-style: normal;
-  font-size: 0.95rem;
-  color: var(--text);
-  background: transparent;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 0.3rem 0.95rem;
-  cursor: pointer;
-  white-space: nowrap;
-}
-button:hover { border-color: var(--track); color: var(--track); }
-
 /* ---------- Sections ---------- */
 main section {
   border-top: 1px solid var(--line);
   padding: 2.75rem 0 1.5rem;
   display: grid;
-  grid-template-columns: 11rem minmax(0, 1fr);
+  grid-template-columns: 9rem minmax(0, 1fr);
   column-gap: 2.5rem;
 }
 main section > h2 {
@@ -129,15 +160,12 @@ main section > h2 {
   font-size: 1.2rem;
   font-weight: 600;
   margin: 0.15rem 0 1rem;
-  color: var(--text);
 }
 main section > :not(h2) { grid-column: 2; }
 
-.prose p { max-width: var(--measure); margin: 0 0 1rem; }
-
 .entry {
   display: grid;
-  grid-template-columns: 8.5rem minmax(0, 1fr);
+  grid-template-columns: 7.5rem minmax(0, 1fr);
   column-gap: 1.75rem;
   margin-bottom: 2rem;
 }
@@ -160,35 +188,15 @@ h3 {
   font-style: italic;
   font-size: 1.05rem;
 }
-
-.projects {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-  gap: 1.75rem 2.25rem;
-}
-.projects li { border-left: 2px solid var(--track); padding-left: 1rem; }
-.projects p { margin: 0 0 0.5rem; font-size: 1.05rem; }
-.projects .repo {
+.code { font-size: 1.02rem; color: var(--muted); }
+.code a {
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.8rem;
-  color: var(--muted);
+  font-size: 0.85em;
   overflow-wrap: anywhere;
 }
 
-.outside {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-  gap: 1.75rem 2.25rem;
-}
-.outside > div { border-left: 2px solid var(--ecal); padding-left: 1rem; }
-.outside p { margin: 0; font-size: 1.05rem; }
-
 .nowrap { white-space: nowrap; }
 .over { text-decoration: overline; text-decoration-thickness: 1px; }
-cite { font-style: italic; }
 
 footer {
   border-top: 1px solid var(--line);
@@ -201,7 +209,7 @@ footer {
 /* ---------- Narrow screens ---------- */
 @media (max-width: 52rem) {
   .hero { grid-template-columns: 1fr; }
-  .event { max-width: 30rem; }
+  .photo { width: 11rem; }
   main section { grid-template-columns: 1fr; }
   main section > h2, main section > :not(h2) { grid-column: 1; grid-row: auto; }
 }
