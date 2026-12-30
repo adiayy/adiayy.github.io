@@ -80,6 +80,7 @@
         (q.future ? '<p class="soon">Upcoming, ' + q.when.charAt(0).toLowerCase() + q.when.slice(1) + '</p>' : '') +
         '<h3>' + p.title + '</h3>' + (p.summary ? '<p class="summary">' + p.summary + '</p>' : '') +
         (p.thesis ? '<p class="thesis">Thesis: <cite>' + p.thesis + '</cite></p>' : '') +
+        (p.talk ? '<p class="talk">Talk: ' + link(p.talk) + '</p>' : '') +
         '<p class="fine">' + p.venue + (q.future ? '' : '<br>' + q.when) +
         each(p.links || [], function (l) { return ' &nbsp; ' + link(l); }) + '</p></li>';
     }) + '</ol></div>';

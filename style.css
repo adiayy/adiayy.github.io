@@ -96,6 +96,7 @@ cite { font-family: var(--serif); font-size: 1.06em; font-style: italic; }
 .root h3 { font-size: 1.25rem; }
 .root .fine { margin-top: .2rem; }
 .thesis { margin-top: .7rem; color: var(--accent); text-wrap: pretty; }
+.talk { margin-top: .5rem; }
 .upcoming { max-width: 44.5rem; margin: 0 0 2.25rem -1rem; padding: 1.1rem 1.25rem 1.25rem 1rem; background: color-mix(in srgb, var(--upcoming) 13%, var(--bg)); }
 p.soon { font-size: .9375rem; font-weight: 500; margin-bottom: .25rem; }
 .now { position: relative; margin-bottom: 2rem; font-size: .9375rem; line-height: 1.5; font-weight: 500; }
