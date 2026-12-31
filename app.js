@@ -78,7 +78,7 @@
       var p = q.p, now = !q.future && !marked ? (marked = true, '<li class="now"><span>Now</span></li>') : '';
       return now + '<li class="node' + (q.future ? ' upcoming' : '') + (q === trunk ? ' root' : '') + '" data-i="' + i + '">' +
         (q.future ? '<p class="soon">Upcoming, ' + q.when.charAt(0).toLowerCase() + q.when.slice(1) + '</p>' : '') +
-        '<h3>' + p.title + '</h3>' + (p.summary ? '<p class="summary">' + p.summary + '</p>' : '') +
+        '<h3>' + (p.page ? link({ url: p.page + '/', label: p.title }) : p.title) + '</h3>' + (p.summary ? '<p class="summary">' + p.summary + '</p>' : '') +
         (p.thesis ? '<p class="thesis">Thesis: <cite>' + p.thesis + '</cite></p>' : '') +
         (p.talk ? '<p class="talk">Talk: ' + link(p.talk) + '</p>' : '') +
         '<p class="fine">' + p.venue + (q.future ? '' : '<br>' + q.when) +
@@ -111,8 +111,8 @@
       }
       svg.setAttribute('width', width); svg.setAttribute('height', box.clientHeight);
       svg.innerHTML = each(nodes, function (q, i) {
-        var x = X(q.lane), bend = 30 + q.lane * 8, x0 = X(0), done = q.t1 <= NOW;
-        var end = q.future ? Math.max(0, q.y - 44) : done ? Y(q.t1) : yNow;
+        var x = X(q.lane), bend = 24 + q.lane * 6, x0 = X(0), done = q.t1 <= NOW;
+        var end = q.future ? Math.max(0, q.y - 36) : done ? Y(q.t1) : yNow;
         var from = q === trunk ? 'M' + x + ' ' + q.y :
           'M' + x0 + ' ' + (q.y + bend) + 'C' + x0 + ' ' + (q.y + bend * .35) + ' ' + x + ' ' + (q.y + bend * .65) + ' ' + x + ' ' + q.y;
         return '<g data-i="' + i + '" class="' + (q === trunk ? 'root' : q.future ? 'soon' : '') + '">' +
@@ -120,7 +120,7 @@
           '<path class="' + (q.future ? 'dashed"' : 'solid" pathLength="1"') + ' d="' + from + 'V' + end + '"/>' +
           (q === trunk && nodes[0].future ? '<path class="dashed" d="M' + x + ' ' + yNow + 'V0"/>' : '') +
           (done ? '<path d="M' + (x - 5) + ' ' + end + 'h10"/>' : '') +
-          '<circle cx="' + x + '" cy="' + q.y + '" r="4.5"/></g>';
+          '<circle cx="' + x + '" cy="' + q.y + '" r="4"/></g>';
       });
     }
     draw();
@@ -170,18 +170,4 @@
   navLinks.forEach(function (a) { a.addEventListener('click', function () { clicked = a.hash.slice(1); spy(); }); });
   ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(function (ev) { addEventListener(ev, function () { clicked = ''; }, { passive: true }); });
   spy();
-
-  /* ---------- light / dark ---------- */
-  var root = document.documentElement, btn = $('theme-toggle');
-  function sync() {
-    var label = 'Switch to ' + (root.dataset.theme === 'dark' ? 'light' : 'dark') + ' mode';
-    btn.setAttribute('aria-label', label);
-    btn.title = label;
-  }
-  btn.addEventListener('click', function () {
-    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
-    sync();
-  });
-  sync();
 })();

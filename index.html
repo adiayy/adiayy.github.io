@@ -23,8 +23,8 @@ const SITE = {
   //   zoom : 1 = as zoomed out as the photo allows, 1.3 = closer.
   photo: {
     src: "headshot.jpg",
-    alt: "Aditya Ayyappan playing an acoustic guitar",
-    x: 50, y: 30, zoom: 1,
+    alt: "Aditya Ayyappan",
+    x: 100, y: 0, zoom: 1,
   },
 
   // Leave out the url to show plain text.
@@ -38,12 +38,15 @@ const SITE = {
   /* ---------------------------------------------------------- Research
      Drawn as a tree: each project branches off your degree when it starts.
      Order, branches and the "Now" line are worked out from the dates.
-     dates: optional text shown instead of the months.                   */
+     dates: optional text shown instead of the months.
+     page:  the folder holding the project's essay. page: "dihiggs" links
+            to adiayy.github.io/dihiggs; write it in dihiggs/index.html. */
   research: {
     heading: "Research",
     items: [
       {
         title: "Transformer-based particle tracking",
+        page: "tracking",
         summary: "Reconstructing charged-particle tracks on the open ColliderML dataset with a MaskFormer-style transformer, a first step toward flavor tagging directly from detector hits.",
         venue: "MIT and IAIFI, with Dr. Nicole Hartman",
         start: "2027-06", end: "2027-08",
@@ -51,6 +54,7 @@ const SITE = {
       },
       {
         title: "Hybrid Hadronization in proton–proton collisions",
+        page: "hadronization",
         summary: "Testing whether quark recombination or string fragmentation drives the growth of strange and charm hadron yields with multiplicity at <span class=\"nowrap\">√<span class=\"over\">s</span> = 13 TeV</span>.",
         thesis: "Tests of Hybrid Hadronization Using JETSCAPE: Multiplicity-Dependent Strangeness Production in Proton–Proton Collisions",
         talk: { label: "APS Global Physics Summit, April 2027", url: "https://summit.aps.org/" },
@@ -60,12 +64,14 @@ const SITE = {
       },
       {
         title: "Higgs boson pairs to four b quarks",
+        page: "dihiggs",
         summary: "Leading the vector-boson-fusion extension of the Run 2 boosted <span class=\"nowrap\">HH → 4b</span> analysis.",
         venue: "Texas A&amp;M and the CMS Collaboration, with Dr. Stephane Cooperstein",
         start: "2026-06", end: null,
       },
       {
         title: "CMS muon trigger validation",
+        page: "trigger",
         summary: "Validated the Optical Trigger Motherboard for the cathode strip chambers by comparing hardware trigger primitives with CMSSW emulation, and maintained the test-stand software in C.",
         venue: "Texas A&amp;M and the CMS Collaboration, with Prof. Alexei Safonov",
         start: "2025-08", end: "2026-06",
@@ -162,17 +168,7 @@ const SITE = {
   "sameAs": ["https://github.com/adiayy", "https://www.linkedin.com/in/adityaayyappan/", "https://www.instagram.com/adityaayyappan_/"]
 }
 </script>
-<script>
-  // Set the theme before first paint so there is no flash.
-  (function () {
-    var t = null;
-    try { t = localStorage.getItem('theme'); } catch (e) {}
-    if (t !== 'light' && t !== 'dark') {
-      t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
-    document.documentElement.dataset.theme = t;
-  })();
-</script>
+<script src="theme.js"></script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke-width='3' stroke-linecap='round'><path d='M8 29V3' stroke='%23857D85'/><path d='M8 27C8 19 16 20 16 12V3' stroke='%237A2338'/><path d='M8 20C8 12 25 15 25 7V3' stroke='%23B9812F'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
