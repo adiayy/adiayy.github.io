@@ -147,7 +147,7 @@
   var BODY = { research: research, awards: awards, travel: travel, activities: activities, music: music };
   $('nav').innerHTML = each(ORDER, function (k) { return '<a href="#' + k + '">' + SITE[k].heading + '</a>'; });
   $('main').innerHTML = hero() + each(ORDER, function (k) {
-    return '<section class="block" id="' + k + '" aria-labelledby="' + k + '-h"><h2 id="' + k + '-h">' + SITE[k].heading + '</h2><div>' + BODY[k]() + '</div></section>';
+    return '<section class="block" id="' + k + '" aria-labelledby="' + k + '-h"><div class="side"><h2 id="' + k + '-h">' + SITE[k].heading + '</h2>' + (SITE[k].hint ? '<p class="hint">' + SITE[k].hint + '</p>' : '') + '</div><div>' + BODY[k]() + '</div></section>';
   });
   $('footer').innerHTML = '<p>© ' + today.getFullYear() + ' ' + SITE.name + '</p>';
   initTracks();
