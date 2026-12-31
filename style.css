@@ -62,14 +62,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 h1 { font: 400 clamp(3.25rem, 8.2vw, 6.75rem)/.94 var(--serif); letter-spacing: -.045em; margin-left: -.012em; }
 .lede { margin-top: clamp(1.5rem, 3.5vw, 2.75rem); max-width: 35rem; font: 400 clamp(1.25rem, 1.75vw, 1.5rem)/1.42 var(--serif); text-wrap: pretty; }
 .contact { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.75rem; }
-/* The edges dissolve into the page. Raise --fade for a softer blend, 0% for a hard edge. */
-.photo {
-  --fade: 20%; --soft: rgb(0 0 0 / .12) calc(var(--fade) * .25), rgb(0 0 0 / .5) calc(var(--fade) * .55), rgb(0 0 0 / .88) calc(var(--fade) * .8), #000 var(--fade);
-  aspect-ratio: 5 / 8; overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent, var(--soft)), linear-gradient(to left, transparent, var(--soft)), linear-gradient(to bottom, transparent, var(--soft)), linear-gradient(to top, transparent, var(--soft));
-  mask-image: linear-gradient(to right, transparent, var(--soft)), linear-gradient(to left, transparent, var(--soft)), linear-gradient(to bottom, transparent, var(--soft)), linear-gradient(to top, transparent, var(--soft));
-  -webkit-mask-composite: source-in; mask-composite: intersect;
-}
+.photo { aspect-ratio: 5 / 8; overflow: hidden; border-radius: 12px; }
 .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- sections: heading in the margin, content beside it ---------- */
